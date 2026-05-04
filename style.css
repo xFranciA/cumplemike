@@ -1,0 +1,432 @@
+/* ═══════════════════════════════════════════
+   PALETA PASTEL
+   ═══════════════════════════════════════════ */
+:root {
+  --pink:        #f4b8cb;
+  --pink-deep:   #d4708e;
+  --lilac:       #d5b8e8;
+  --peach:       #f4cdb0;
+  --cream:       #fdf6f0;
+  --white-soft:  #fffcfa;
+  --text:        #4a3040;
+  --text-mid:    #8a6878;
+  --text-faint:  #c0a0b0;
+  --border:      rgba(212, 112, 142, 0.18);
+  --shadow-sm:   0 2px 20px rgba(212, 112, 142, 0.12);
+  --shadow-md:   0 8px 40px rgba(212, 112, 142, 0.18);
+  --shadow-lg:   0 20px 64px rgba(212, 112, 142, 0.22);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Textura muy sutil en el fondo */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(244,184,203,0.18) 0%, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(213,184,232,0.14) 0%, transparent 45%),
+    radial-gradient(circle at 50% 10%, rgba(244,205,176,0.12) 0%, transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── CANVAS CONFETI ── */
+#confetti-canvas {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  display: none;
+}
+
+/* ═══════════════════════════════════════════
+   VISTAS
+   ═══════════════════════════════════════════ */
+.view {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+.view.active { display: flex; }
+
+
+/* ═══════════════════════════════════════════
+   VISTA 1 — COUNTDOWN
+   (solo esto, nada mas)
+   ═══════════════════════════════════════════ */
+.cd-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+  width: 100%;
+  max-width: 680px;
+  animation: fadeUp 1s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cd-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: clamp(0.7rem, 1.8vw, 0.9rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.cd-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(3.2rem, 9vw, 6rem);
+  line-height: 1.0;
+  text-align: center;
+  color: var(--text);
+}
+
+.cd-title em {
+  font-style: italic;
+  color: var(--pink-deep);
+  font-family: 'Sacramento', cursive;
+  font-size: 1.15em;
+  font-weight: 400;
+  display: block;
+}
+
+/* Numeros */
+.cd-grid {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.4rem);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cd-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--white-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(1.2rem, 3.5vw, 2rem) clamp(1.2rem, 3.5vw, 2.2rem);
+  box-shadow: var(--shadow-sm);
+  min-width: clamp(80px, 18vw, 140px);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Brillo interno suave */
+.cd-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, rgba(255,255,255,0.6) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.cd-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.cd-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  color: var(--text);
+  line-height: 1;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.cd-num.tick {
+  color: var(--pink-deep);
+  transform: scale(1.1);
+}
+
+.cd-lbl {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  font-size: clamp(0.5rem, 1.3vw, 0.72rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Separadores */
+.cd-sep {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  color: var(--pink);
+  line-height: 1;
+  margin-bottom: 1.6rem;
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 0.1; }
+}
+
+/* Barra de progreso */
+.progress-track {
+  width: 100%;
+  max-width: 500px;
+  height: 5px;
+  background: rgba(244, 184, 203, 0.2);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pink), var(--lilac), var(--peach));
+  border-radius: 99px;
+  transition: width 1s linear;
+  box-shadow: 0 0 10px rgba(244, 184, 203, 0.5);
+}
+
+/* Nota */
+.cd-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--text-mid);
+  text-align: center;
+  transition: opacity 0.5s ease;
+}
+
+
+/* ═══════════════════════════════════════════
+   VISTA 2 — CELEBRACION
+   ═══════════════════════════════════════════ */
+.celeb-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3.5rem;
+  width: 100%;
+  max-width: 760px;
+  padding-bottom: 4rem;
+  animation: fadeUp 1.2s ease both;
+}
+
+/* Encabezado */
+.celeb-header { text-align: center; }
+
+.celeb-eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-weight: 200;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--text-faint);
+  margin-bottom: 1rem;
+}
+
+.celeb-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(3rem, 10vw, 6rem);
+  line-height: 1.0;
+  color: var(--text);
+}
+
+.celeb-title em {
+  font-style: italic;
+  color: var(--pink-deep);
+  font-family: 'Sacramento', cursive;
+  font-size: 1.2em;
+  font-weight: 400;
+  display: block;
+}
+
+/* ── GALERIA ── */
+.gallery {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 0.9rem;
+}
+
+/* item tall: ocupa 2 filas en la primera columna */
+.gallery-item.tall {
+  grid-row: span 2;
+}
+
+/* columna con 2 fotos apiladas */
+.gallery-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* item wide: ocupa 2 columnas */
+.gallery-item.wide {
+  grid-column: span 2;
+}
+
+.gallery-item {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--white-soft);
+  transition: transform 0.35s, box-shadow 0.35s;
+  aspect-ratio: 1 / 1;
+}
+
+.gallery-item.tall  { aspect-ratio: 3 / 4; }
+.gallery-item.wide  { aspect-ratio: 16 / 7; }
+.gallery-col .gallery-item { aspect-ratio: 4 / 3; flex: 1; }
+
+.gallery-item:hover {
+  transform: scale(1.025);
+  box-shadow: var(--shadow-md);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Si la imagen no carga, el fondo queda en blanco suave */
+}
+
+/* ── CARTA ── */
+.letter {
+  width: 100%;
+  background: var(--white-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 28px;
+  padding: clamp(2rem, 6vw, 3.8rem);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Manchas de acuarela decorativas */
+.letter::before {
+  content: '';
+  position: absolute;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,184,203,0.13), transparent 70%);
+  top: -70px; right: -70px;
+  pointer-events: none;
+}
+
+.letter::after {
+  content: '';
+  position: absolute;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(213,184,232,0.1), transparent 70%);
+  bottom: -60px; left: -60px;
+  pointer-events: none;
+}
+
+.letter-greeting {
+  font-family: 'Sacramento', cursive;
+  font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  color: var(--pink-deep);
+  font-weight: 400;
+  margin-bottom: 1.8rem;
+}
+
+.letter-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.letter-body p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.4vw, 1.22rem);
+  line-height: 1.95;
+  color: var(--text);
+}
+
+.letter-footer {
+  margin-top: 2.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(212, 112, 142, 0.15);
+}
+
+.letter-sign {
+  font-family: 'Sacramento', cursive;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: var(--pink-deep);
+  font-weight: 400;
+  text-align: right;
+}
+
+/* ── BOTON MUSICA ── */
+.music-btn {
+  background: transparent;
+  color: var(--pink-deep);
+  border: 1.5px solid var(--pink);
+  border-radius: 99px;
+  padding: 0.9rem 2.5rem;
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+.music-btn:hover {
+  background: var(--pink);
+  color: var(--white-soft);
+  box-shadow: 0 8px 28px rgba(244, 184, 203, 0.5);
+  transform: translateY(-2px);
+}
+
+.music-btn:active { transform: scale(0.97); }
+
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 520px) {
+  .cd-sep { display: none; }
+  .cd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+  .gallery-item.tall  { aspect-ratio: 4 / 3; grid-row: span 1; }
+  .gallery-item.wide  { grid-column: span 1; aspect-ratio: 4 / 3; }
+  .gallery-col { flex-direction: row; }
+  .gallery-col .gallery-item { aspect-ratio: 1 / 1; }
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleanos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Sacramento&family=Jost:wght@200;300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ════════════════════════════════
+       VISTA 1 — SOLO CUENTA REGRESIVA
+  ════════════════════════════════ -->
+  <main id="countdown-view" class="view active">
+    <div class="cd-wrapper">
+
+      <p class="cd-eyebrow">una sorpresa para Mike</p>
+
+      <h1 class="cd-title">
+        Algo especial<br>
+        <em>para ti</em>
+      </h1>
+
+      <div class="cd-grid">
+        <div class="cd-card">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-lbl">dias</span>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-card">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-lbl">horas</span>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-card">
+          <span class="cd-num" id="cd-minutes">00</span>
+          <span class="cd-lbl">minutos</span>
+        </div>
+        <div class="cd-sep">:</div>
+        <div class="cd-card">
+          <span class="cd-num" id="cd-seconds">00</span>
+          <span class="cd-lbl">segundos</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <p class="cd-note" id="cd-note">Cada segundo me acerca mas al dia mas especial...</p>
+
+    </div>
+  </main>
+
+
+  <!-- ════════════════════════════════
+       VISTA 2 — CELEBRACION + CARTA + FOTOS
+  ════════════════════════════════ -->
+  <main id="celebration-view" class="view">
+    <div class="celeb-wrapper">
+
+      <header class="celeb-header">
+        <p class="celeb-eyebrow">4 · mayo · 2026</p>
+        <h1 class="celeb-title">Feliz<br><em>Cumpleanos,</em><br>Mike!!!</h1>
+      </header>
+
+      <!-- GALERIA DE FOTOS
+           Reemplaza el src de cada <img> con tu foto.
+           Ejemplo: src="foto1.jpg"
+           Sube las fotos a la misma carpeta del index.html en GitHub. -->
+      <section class="gallery">
+        <div class="gallery-item tall">
+          <img src="img/mike1.jpeg" alt="nosotros" />
+          <!-- Si aun no tienes foto, deja este div y sube la imagen despues -->
+        </div>
+        <div class="gallery-col">
+          <div class="gallery-item">
+            <img src="img/mike2.jpeg" alt="nosotros" />
+          </div>
+          <div class="gallery-item">
+            <img src="img/mike3.jpeg" alt="nosotros" />
+          </div>
+        </div>
+        <div class="gallery-item wide">
+          <img src="img/mike9.jpeg" alt="nosotros" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/mike5.jpeg" alt="nosotros" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/mike6.jpeg" alt="nosotros" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/mike7.jpeg" alt="nosotros" />
+        </div>
+        <div class="gallery-item">
+          <img src="img/mike8.jpeg" alt="nosotros" />
+        </div>
+      </section>
+
+
+      <!-- CARTA — EDITA AQUI TU MENSAJE
+           Cambia el texto de cada parrafo con tus palabras.
+           Puedes agregar o quitar parrafos segun necesites. -->
+      <article class="letter">
+
+        <h2 class="letter-greeting">Mi amor,</h2>
+
+        <div class="letter-body">
+
+          <p>
+            Cada dia a tu lado me recuerda lo afortunada que soy de tenerte en mi vida.
+            No existen palabras suficientes para describir todo lo que usted representa en mi vida, cada sueño y anhelo que tengo, lo imagino a su lado, y eso me llena de felicidad y esperanza.
+          </p>
+
+          <p>
+            <!-- Escribe aqui un recuerdo especial que compartan,
+                 un lugar, un momento, algo que solo ustedes dos entienden. -->
+            Nunca he tenido la oportunidad de poder vivir esta fecha a su lado, lastimosamente siempre estamos lejos, pero se que vendran muchos mas en los que si podre estar ahi para celebrar con usted...
+          </p>
+
+          <p>
+            <!-- Cuentale lo que mas amas de ella. -->
+            Hoy las cosas cambian, y aunque no pueda estar ahi para darte un abrazo, un beso, o para decirte en persona lo mucho que te amo, quiero que sepas que que cada letra es un reflejo de lo mucho que significas para mi.
+          </p>
+
+          <p>
+            En este dia tan especial quiero que sepas que eres lo mejor
+            que me ha pasado. Te mereces todo lo bonito que existe
+            en este mundo, y mucho mas.
+          </p>
+
+          <p>
+            Deseo Dios le conceda cumplir muchos mas años de vida, salud, y felicidad, para que podamos seguir compartiendo momentos juntos, y creando recuerdos inolvidables.
+          </p>
+
+        </div>
+
+        <footer class="letter-footer">
+          <p class="letter-sign">Con todo mi amor y cariño, Franci</p>
+          <!-- Puedes cambiar "siempre tuyo" por tu nombre -->
+        </footer>
+
+      </article>
+
+      <!-- MUSICA
+           Sube tu archivo de audio a la misma carpeta
+           y cambia "cancion.mp3" por el nombre de tu archivo. -->
+      <button class="music-btn" id="music-btn" onclick="toggleMusic()">
+        Lo que yo me imagino con usted, lo describe Fonseca en esta cancion
+      </button>
+
+      <audio id="birthday-audio" loop>
+        <source src="img/Fonseca - Que Suerte Tenerte (Letra).mp3" type="audio/mpeg" />
+      </audio>
+
+    </div>
+  </main>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
